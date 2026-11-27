@@ -10,11 +10,11 @@ readonly MANIFEST_BRANCH="common-android13-5.15"
 readonly GKI_TAG="android13-5.15.178_r00"
 readonly GKI_COMMIT="058abb720bd1570acf1c8721b1efa0c1850b5032"
 
-readonly SUKISU_REPO="https://github.com/SukiSU-Ultra/SukiSU-Ultra.git"
+readonly SUKISU_REPO="https://github.com/SukiSU-Nova/SukiSU-Nova.git"
 readonly SUKISU_BRANCH="builtin"
-readonly SUKISU_SETUP_COMMIT="197cad8838da8d6cdf80356678e6100ce5e27a41"
-readonly SUKISU_COMMIT="5a2bb7e5813002ccaabe02fa864cfb2dde6b5109"
-readonly SUKISU_SETUP_SHA256="0ea8369c334a116ee94076cce834eb585a3ecbb949d7d3c29253d9beefd43bf0"
+readonly SUKISU_SETUP_COMMIT="4bec532dd447e2852aa8932afa768255350c103a"
+readonly SUKISU_COMMIT="4bec532dd447e2852aa8932afa768255350c103a"
+readonly SUKISU_SETUP_SHA256="ea057246e47a713b504aa2075c2113e662b497c628c9dc9115ce00b5cebfc43e"
 
 readonly SUSFS_REPO="https://gitlab.com/simonpunk/susfs4ksu.git"
 readonly SUSFS_BRANCH="gki-android13-5.15"
@@ -55,7 +55,7 @@ test "$(git -C common rev-parse HEAD)" = "$GKI_COMMIT"
 
 setup_script="$(mktemp)"
 curl --fail --location --retry 3 \
-  "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/${SUKISU_SETUP_COMMIT}/kernel/setup.sh" \
+  "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/${SUKISU_SETUP_COMMIT}/kernel/setup.sh" \
   --output "$setup_script"
 echo "${SUKISU_SETUP_SHA256}  ${setup_script}" | sha256sum --check
 bash "$setup_script" "$SUKISU_COMMIT"
@@ -67,20 +67,6 @@ test "$(git -C KernelSU rev-parse HEAD)" = "$SUKISU_COMMIT"
 sed -i 's|^KSU_VERSION[[:space:]]*:=.*|KSU_VERSION     := 35000|' KernelSU/kernel/Makefile
 sed -i 's|^KSU_VERSION_FULL[[:space:]]*:=.*|KSU_VERSION_FULL := v3.0.0|' KernelSU/kernel/Makefile
 grep -q '^KSU_VERSION[[:space:]]*:= 35000' KernelSU/kernel/Makefile
-
-susfs_dir="${WORK_DIR}/susfs4ksu"
-git init "$susfs_dir"
-git -C "$susfs_dir" remote add origin "$SUSFS_REPO"
-git -C "$susfs_dir" fetch --depth=1 origin "$SUSFS_COMMIT"
-git -C "$susfs_dir" checkout --detach FETCH_HEAD
-test "$(git -C "$susfs_dir" rev-parse HEAD)" = "$SUSFS_COMMIT"
-
-kernel_patch="${susfs_dir}/kernel_patches/50_add_susfs_in_gki-android13-5.15.patch"
-
-cp "${susfs_dir}/kernel_patches/fs/"* common/fs/
-cp "${susfs_dir}/kernel_patches/include/linux/"* common/include/linux/
-patch --directory=common --strip=1 --fuzz=2 --dry-run < "$kernel_patch"
-patch --directory=common --strip=1 --fuzz=2 < "$kernel_patch"
 
 droidspaces_dir="${WORK_DIR}/Droidspaces-OSS"
 git init "$droidspaces_dir"
