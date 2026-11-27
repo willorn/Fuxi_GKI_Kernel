@@ -91,6 +91,7 @@ droidspaces_configs=(
 for config_name in "${droidspaces_configs[@]}"; do
   common/scripts/config --file "$gki_defconfig" --enable "$config_name"
 done
+common/scripts/config --file "$gki_defconfig" --disable KSU_SUSFS
 
 # Force the release string to match the stock kernel identity supplied for
 # fuxi. Android's setlocalversion uses this file before consulting Git state.
