@@ -1,0 +1,14 @@
+scripts/build-gki.sh
+  h_8195c5342f3ab5 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8e78f7dfc916124328e25214d1b9d6bbc4ef4ee3",
+  "prompts": {},
+  "humans": {
+    "h_8195c5342f3ab5": {
+      "author": "Tianyi <willorn@qq.com>"
+    }
+  }
+}
