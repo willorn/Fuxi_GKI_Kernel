@@ -1,0 +1,14 @@
+.github/workflows/build-gki.yml
+  h_8195c5342f3ab5 58-74,76,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6976b7aec643f428c76aa94a1c7c187f024aa78e",
+  "prompts": {},
+  "humans": {
+    "h_8195c5342f3ab5": {
+      "author": "Tianyi <willorn@qq.com>"
+    }
+  }
+}
