@@ -55,11 +55,29 @@ jobs:
           KERNEL_WORKSPACE: ${{ runner.temp }}/android-kernel
         run: bash scripts/build-gki.sh
 
+      - name: Collect kernel Image
+        if: always()
+        shell: bash
+        env:
+          KERNEL_WORKSPACE: ${{ runner.temp }}/android-kernel
+        run: |
+          set -euxo pipefail
+          mkdir -p artifact
+          find "$KERNEL_WORKSPACE" -type f -name Image -path '*/dist/*' -print
+          img=$(find "$KERNEL_WORKSPACE" -type f -name Image -path '*/dist/*' -print -quit)
+          test -n "$img"
+          cp "$img" artifact/Image
+          cfg=$(find "$KERNEL_WORKSPACE" -type f -name .config -print -quit)
+          if [ -n "$cfg" ]; then cp "$cfg" artifact/.config; fi
+          if [ -f dist/build-metadata.txt ]; then cp dist/build-metadata.txt artifact/; fi
+          ls -lh artifact
+
       - name: Upload kernel artifacts
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Fuxi-GKI-5.15.178-SukiSU-SUSFS-Droidspaces
-          path: dist/
+          path: artifact/
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
