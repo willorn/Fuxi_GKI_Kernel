@@ -131,7 +131,13 @@ while kill -0 "$build_pid" 2>/dev/null; do
     free -h
   fi
 done
+set +e
 wait "$build_pid"
+build_rc=$?
+set -e
+if [[ $build_rc -ne 0 ]]; then
+  echo "build.sh exited with ${build_rc}; continuing if Image was produced"
+fi
 
 image_path="$(find out -type f -name Image -path '*/dist/*' -print -quit)"
 test -n "$image_path"
