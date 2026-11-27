@@ -61,6 +61,13 @@ echo "${SUKISU_SETUP_SHA256}  ${setup_script}" | sha256sum --check
 bash "$setup_script" "$SUKISU_COMMIT"
 test "$(git -C KernelSU rev-parse HEAD)" = "$SUKISU_COMMIT"
 
+# Match the public SukiSU Nova v3.0.0 manager (versionCode 35000). The manager
+# verifies the kernel's KSU version exactly and will not install its userspace
+# (ksud/su) when the kernel reports a newer build.
+sed -i 's|^KSU_VERSION[[:space:]]*:=.*|KSU_VERSION     := 35000|' KernelSU/kernel/Makefile
+sed -i 's|^KSU_VERSION_FULL[[:space:]]*:=.*|KSU_VERSION_FULL := v3.0.0|' KernelSU/kernel/Makefile
+grep -q '^KSU_VERSION[[:space:]]*:= 35000' KernelSU/kernel/Makefile
+
 susfs_dir="${WORK_DIR}/susfs4ksu"
 git init "$susfs_dir"
 git -C "$susfs_dir" remote add origin "$SUSFS_REPO"
