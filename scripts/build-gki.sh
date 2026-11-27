@@ -53,21 +53,6 @@ git -C common fetch --depth=1 \
 git -C common checkout --detach "$GKI_TAG"
 test "$(git -C common rev-parse HEAD)" = "$GKI_COMMIT"
 
-setup_script="$(mktemp)"
-curl --fail --location --retry 3 \
-  "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/${SUKISU_SETUP_COMMIT}/kernel/setup.sh" \
-  --output "$setup_script"
-echo "${SUKISU_SETUP_SHA256}  ${setup_script}" | sha256sum --check
-bash "$setup_script" "$SUKISU_COMMIT"
-test "$(git -C KernelSU rev-parse HEAD)" = "$SUKISU_COMMIT"
-
-# Match the public SukiSU Nova v3.0.0 manager (versionCode 35000). The manager
-# verifies the kernel's KSU version exactly and will not install its userspace
-# (ksud/su) when the kernel reports a newer build.
-sed -i 's|^KSU_VERSION[[:space:]]*:=.*|KSU_VERSION     := 35000|' KernelSU/kernel/Makefile
-sed -i 's|^KSU_VERSION_FULL[[:space:]]*:=.*|KSU_VERSION_FULL := v3.0.0|' KernelSU/kernel/Makefile
-grep -q '^KSU_VERSION[[:space:]]*:= 35000' KernelSU/kernel/Makefile
-
 droidspaces_dir="${WORK_DIR}/Droidspaces-OSS"
 git init "$droidspaces_dir"
 git -C "$droidspaces_dir" remote add origin "$DROIDSPACES_REPO"
